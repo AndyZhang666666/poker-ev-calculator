@@ -144,6 +144,13 @@ export default function EquityPanel() {
           {busy && <p className={styles.micro}>新结果完成前，继续显示上一组完整结果。</p>}
           <div className={styles.resultNumber} data-testid="equity-value">{percent(result.equity)}</div>
           <p className={styles.resultLabel}>获胜概率 ＋ 平局概率 ÷ 2</p>
+          {result.tie === 1 && result.input.board.length === 5 && result.input.board.every(card=>['As','Ks','Qs','Js','Ts'].includes(card)) && (
+            <aside className="shared-board">
+              <strong>每次都打平，为什么只分到一半？</strong>
+              <p>双方最好的五张牌都在桌面上，手牌无法再提高牌力。平局算一次结果，权益按两个人平分。</p>
+              <div><b>平局 {percent(result.tie)}</b><span>我方 {percent(result.equity)}</span><span>对方 {percent(1-result.equity)}</span></div>
+            </aside>
+          )}
           <div className={styles.resultBreakdown}><div><span>获胜</span><strong>{percent(result.win)}</strong></div>
             <div><span>平局</span><strong>{percent(result.tie)}</strong></div><div><span>落败</span><strong>{percent(result.loss)}</strong></div></div>
           <div className={styles.snapshotCards} aria-label="这组结果的牌面">{result.input.hero.map(card => <CardFace key={card} card={card}/>)}

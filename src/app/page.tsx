@@ -90,7 +90,7 @@ export default function Home() {
   return (
     <div className={styles.wrap}>
       <header className={styles.top}>
-        <a className={styles.back} href="https://andyzhang666666.github.io/#projects">← Andy 的作品</a>
+        <a className={styles.back} href="/works/#project-poker-ev">← Andy 的作品</a>
         <h1>Poker Lab · 手牌与训练</h1>
         <p className={styles.sub}>
           把一手牌算清楚，再把同一类决策练熟。

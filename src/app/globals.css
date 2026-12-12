@@ -125,3 +125,7 @@ h3 {
 
 :focus-visible{outline:3px solid #1d5fbf;outline-offset:3px}button,select,input{touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.shared-board{border-block:1px solid currentColor;padding:14px 0;margin:12px 0;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+.shared-board p{margin:8px 0}.shared-board div{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;text-align:center}.shared-board b{grid-column:1/-1}
+.shared-board span{padding:7px 0;border-top:5px solid #3b719a}.shared-board span+span{border-color:#b26939}
