@@ -2,7 +2,9 @@
 
 [Live app](https://andyzhang666666.github.io/poker-ev-calculator/) · [Range practice](https://andyzhang666666.github.io/poker-ev-calculator/#practice) · [Mistake review](https://andyzhang666666.github.io/poker-ev-calculator/#review) · [中文](README.md)
 
-Calculate a hand, practise a positional range, then revisit the decisions that need work.
+**How can a hand have 0% wins and 50% equity?**
+
+Load the river example `河牌 · 公共牌同花顺` in the Chinese interface. It uses `A♠ K♠ Q♠ J♠ T♠` on the board, `2♣ 3♦` for hero and `4♣ 5♦` for a fixed opponent. The board plays for both hands. Every outcome ties and each player receives half. [Repeat the exact test](scripts/test-poker.mjs), then try range practice.
 
 This release extends the original EV sandbox with real-card showdown equity, editable opening ranges and a local mistake notebook. It requires no account or API key. The original sandbox, sensitivity analysis and eight cases remain available.
 
@@ -47,7 +49,7 @@ Does a small error in the strength assumption change the preferred action?
 
 ## Product decisions
 
-- Use effective stakes consistently for pot odds and expected value.
+- Use [the same effective stakes](src/lib/ev.ts) for pot odds and expected value.
 - Inspect action changes across an explicit strength range.
 - Export assumptions and model version; keep the single-street approximation visible.
 

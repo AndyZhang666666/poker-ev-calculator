@@ -2,7 +2,9 @@
 
 [在线体验](https://andyzhang666666.github.io/poker-ev-calculator/) · [范围训练](https://andyzhang666666.github.io/poker-ev-calculator/#practice) · [错题重练](https://andyzhang666666.github.io/poker-ev-calculator/#review) · [English](README.en.md)
 
-从一手牌的权益计算，到按位置练习，再把错题留到下次。
+**胜率是 0%，权益为什么还能有 50%？**
+
+在「真实算牌」里载入「河牌 · 公共牌同花顺」。公共牌为 `A♠ K♠ Q♠ J♠ T♠`，自己拿 `2♣ 3♦`，对手指定 `4♣ 5♦`。两人都只能用公共牌的皇家同花顺，平局 100%，各分一半。用[同一组测试牌](scripts/test-poker.mjs)核对三项数字，再进范围训练。
 
 Poker Lab 在原有单轮 EV 沙盘上，增加了真实牌面计算、可编辑的位置范围和带参考快照的错题本。无需账号或 API Key，计算和记录都留在当前浏览器。原来的 EV、敏感性分析与八个案例继续保留。
 
@@ -88,7 +90,7 @@ npm run preview
 
 加注仍使用固定尺度（有下注时 3 倍；过牌时 2/3 底池，受有效筹码限制），并使用硬编码弃牌率与被跟后的胜率折价。该分支不是合法下注历史裁判，也不优化下注尺度。
 
-赔率概念参考 [PokerStars Learn](https://www.pokerstars.com/poker/learn/lesson/pot-odds/)；有效参与资金的规则背景见 [PokerStars 规则说明](https://www.pokerstars.com/help/articles/poker-rules-master/229151/)。这些规则来源不构成对本项目胜率常数的校准。
+赔率概念参考 PokerStars Learn 的 Pot Odds 课程。可直接核对[本项目的计算口径](src/lib/ev.ts)。有效参与资金的规则背景见 [PokerStars 规则说明](https://www.pokerstars.com/help/articles/poker-rules-master/229151/)。这些规则来源不构成对本项目胜率常数的校准。
 
 ## 产品判断与边界
 
